@@ -1,0 +1,50 @@
+{
+  "name": "aws-genai-rag-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:analyze": "tsc -b && vite build --mode analyze",
+    "build:prod": "tsc -b && NODE_ENV=production vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "preview:prod": "vite preview --port 3000",
+    "amplify:init": "amplify init",
+    "amplify:push": "amplify push",
+    "amplify:pull": "amplify pull",
+    "amplify:status": "amplify status",
+    "amplify:setup": "./scripts/setup-amplify.sh",
+    "amplify:deploy": "./scripts/deploy-amplify-infrastructure.sh",
+    "amplify:console": "amplify console",
+    "monitoring:setup": "./scripts/setup-monitoring.sh",
+    "monitoring:dashboard": "aws cloudwatch put-dashboard --dashboard-name aws-genai-rag-app-production-dashboard --dashboard-body file://infrastructure/monitoring/dashboard-config.json",
+    "deploy:staging": "NODE_ENV=staging npm run build:prod && amplify publish",
+    "deploy:prod": "NODE_ENV=production npm run build:prod && amplify publish",
+    "type-check": "tsc --noEmit",
+    "analyze": "vite-bundle-visualizer",
+    "perf:audit": "lighthouse http://localhost:3000 --view --output html --output-path ./lighthouse-report.html",
+    "perf:measure": "node scripts/measure-performance.js"
+  },
+  "dependencies": {
+    "@aws-amplify/ui-react": "^6.13.2",
+    "aws-amplify": "^6.15.9",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.4",
+    "vite": "^7.2.4"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "hosting": {
+    "amplifyhosting": {
+      "service": "amplifyhosting",
+      "type": "cicd",
+      "lastPushTimeStamp": "2024-12-18T00:00:00.000Z"
+    }
+  },
+  "environment": {
+    "name": "main",
+    "config": {
+      "SourceDir": ".",
+      "DistributionDir": "dist",
+      "BuildCommand": "npm run build:prod",
+      "StartCommand": "npm run preview:prod"
+    }
+  }
+}
